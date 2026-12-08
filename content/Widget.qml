@@ -52,6 +52,6 @@ Item {
     ToolTip {
         visible: mouseArea.containsMouse
         delay: 500
-        text: "Left click: switch EN / FA\nRight click: keyboard settings"
+        text: "Left click: switch keyboard layout\nRight click: keyboard settings"
     }
 }

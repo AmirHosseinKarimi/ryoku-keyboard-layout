@@ -1,13 +1,14 @@
-# Keyboard EN / FA for Ryoku
+# Keyboard Layout for Ryoku
 
-A clickable keyboard layout widget for **Ryoku QS Bar**, tested on Hyprland.
+A keyboard layout widget for **Ryoku QS Bar** that switches between your
+**primary (main)** and **secondary** keyboard layouts. Tested on Hyprland.
 
 ![Keyboard layout widget](assets/preview-widget.png)
 
-- **Left click** switches to the next configured keyboard layout.
+- **Left click** switches between your primary and secondary keyboard layouts.
 - **Right click** opens **Ryoku Hub → Input**.
-- Displays **EN** for English and **FA** for Persian, and updates when you
-  switch layouts using a keyboard shortcut.
+- Displays the active keyboard layout and updates when you switch layouts
+  using a keyboard shortcut.
 - Icon and text follow the active theme's **accent / primary** color.
 - Receives live keyboard state from Ryoku; no polling or extra background daemon.
 
@@ -17,9 +18,14 @@ Ryoku with QS Bar, Quickshell, `Ryoku.PluginKit`, and the `ryoku` and
 `ryoku-shell` commands. The active window-manager provider must support
 `keyboardLayoutSwitch`. Tested with Ryoku 1.1.0 and Hyprland 0.57.2.
 
-Configure your keyboard layouts first in **Ryoku Hub → Input**. This widget
-cycles your existing layouts; it does not change your keyboard configuration.
-For English / Persian, use the `us` and `ir` layouts.
+Configure your primary and secondary keyboard layouts first in
+**Ryoku Hub → Input**. The widget uses the layouts you have configured.
+For example, English and Persian (`us` and `ir`) are one possible pair;
+the plugin is not limited to those languages.
+
+With two configured layouts, each click switches to the other layout.
+If you configure more than two, each click advances to the next layout in
+the configured order. The widget does not change your keyboard configuration.
 
 ## Install
 
@@ -28,7 +34,7 @@ ryoku plugin add https://github.com/AmirHosseinKarimi/ryoku-keyboard-layout --ba
 ```
 
 The widget appears on QS Bar and under **QS Bar Settings → Community** as
-**Keyboard EN / FA**. It is an independent community plugin.
+**Keyboard Layout**. It is an independent community plugin.
 
 To replace the built-in layout indicator without showing it twice:
 
@@ -72,8 +78,8 @@ ryoku plugin add . --bar --yes
 bar view. Plugin ID: `click-layout`. Version: **0.1.1**.
 
 Validated with the Ryoku plugin validator (zero blocking findings or warnings).
-The widget's left-click behavior was tested against a live Hyprland session:
-**EN → FA → EN**. The preview is captured from the running QS Bar.
+Switching between a configured primary and secondary layout was tested against
+a live Hyprland session. The preview is captured from the running QS Bar.
 
 ## License
 

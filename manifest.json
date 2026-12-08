@@ -1,9 +1,9 @@
 {
   "id": "click-layout",
-  "name": "Keyboard EN / FA",
+  "name": "Keyboard Layout",
   "version": "0.1.1",
   "author": "Amir Hossein Karimi <17345129+AmirHosseinKarimi@users.noreply.github.com>",
-  "description": "EN / FA keyboard indicator: left click switches layout, right click opens input settings.",
+  "description": "Keyboard layout indicator: switch between your primary and secondary layouts, with live theme accent and an input settings shortcut.",
   "license": "MIT",
   "official": false,
   "hosts": [
@@ -24,7 +24,7 @@
   },
   "defaults": {
     "host": "topbarGlyph",
-    "label": "Keyboard EN / FA",
+    "label": "Keyboard Layout",
     "bar": {
       "section": "right"
     }
