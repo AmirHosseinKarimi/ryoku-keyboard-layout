@@ -24,7 +24,7 @@ For English / Persian, use the `us` and `ir` layouts.
 ## Install
 
 ```bash
-ryoku plugin add https://github.com/AmirHosseinKarimi/ryoku-click-layout --bar --yes
+ryoku plugin add https://github.com/AmirHosseinKarimi/ryoku-keyboard-layout --bar --yes
 ```
 
 The widget appears on QS Bar and under **QS Bar Settings → Community** as
@@ -62,7 +62,7 @@ layout directly, rather than opening a plugin panel.
 ## Development
 
 ```bash
-git clone https://github.com/AmirHosseinKarimi/ryoku-click-layout.git click-layout
+git clone https://github.com/AmirHosseinKarimi/ryoku-keyboard-layout.git click-layout
 cd click-layout
 ryoku plugin validate .
 ryoku plugin add . --bar --yes
