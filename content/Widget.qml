@@ -1,68 +1,57 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Controls
 import Ryoku.PluginKit.Singletons
 
-// content/Widget.qml is the one view every host mounts (on the bar, this is the
-// glyph). It reads live state from the service through pluginApi.mainInstance.
-// The sidebar host sets open, reveal, tabActive, width, s and pluginApi; other
-// hosts set active, density and widthBudget as well. Read host values, never
-// assign them.
 Item {
     id: root
-
     property var pluginApi
     property var screen
     property bool active: false
     property string density: "glyph"
     property real s: 1
-    property real widthBudget: 0
-    property bool open: false
-    property real reveal: 0
-    property bool tabActive: false
-    signal requestClose()
-
+    property real widthBudget: 220
     readonly property var service: pluginApi ? pluginApi.mainInstance : null
-    readonly property int count: service ? service.count : 0
 
-    implicitWidth: row.implicitWidth
-    implicitHeight: Math.max(row.implicitHeight, 18 * root.s)
+    implicitWidth: Math.min(row.implicitWidth + 18 * s, widthBudget > 0 ? widthBudget : 220)
+    implicitHeight: 28 * s
 
     Row {
         id: row
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: 6 * root.s
-
-        // The plugin's mark. Tint it with the themed accent so it follows the
-        // active palette (Theme resolves colour from the system scheme).
+        anchors.centerIn: parent
+        spacing: 4 * root.s
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: "\u25C6"
-            color: (root.active || root.open) ? Theme.accent : Theme.dim
-            font.family: Theme.mono
-            font.pixelSize: 13 * root.s
+            text: "keyboard"
+            font.family: "Material Symbols Rounded"
+            font.pixelSize: 15 * root.s
+            color: Theme.accent
         }
-
-        // The label beside the mark, elided to the width the host allows.
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: root.count
-            color: Theme.bright
-            font.family: Theme.font
-            font.pixelSize: 13 * root.s
-            elide: Text.ElideRight
-            width: root.widthBudget > 0 ? Math.min(implicitWidth, root.widthBudget) : implicitWidth
+            text: root.service && root.service.label ? root.service.label : "…"
+            color: Theme.accent
+            font.family: Theme.mono
+            font.pixelSize: 12 * root.s
         }
     }
 
     MouseArea {
+        id: mouseArea
         anchors.fill: parent
-        onClicked: {
-            if (!root.pluginApi)
-                return;
-            if (root.open)
-                root.requestClose();
-            else if (root.pluginApi.togglePanel)
-                root.pluginApi.togglePanel();
+        enabled: !!root.service && root.service.switchable
+        hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => {
+            if (mouse.button === Qt.LeftButton) root.service.cycle();
+            else root.service.openSettings();
         }
+    }
+
+    ToolTip {
+        visible: mouseArea.containsMouse
+        delay: 500
+        text: "Left click: switch EN / FA\nRight click: keyboard settings"
     }
 }

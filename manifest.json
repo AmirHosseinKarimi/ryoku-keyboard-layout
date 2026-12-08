@@ -1,9 +1,9 @@
 {
   "id": "click-layout",
   "name": "Keyboard EN / FA",
-  "version": "0.1.0",
-  "author": "Local customization \u003clocal@localhost\u003e",
-  "description": "Keyboard EN / FA is a Ryoku shell plugin.",
+  "version": "0.1.1",
+  "author": "Amir Hossein Karimi <17345129+AmirHosseinKarimi@users.noreply.github.com>",
+  "description": "EN / FA keyboard indicator: left click switches layout, right click opens input settings.",
   "license": "MIT",
   "official": false,
   "hosts": [
@@ -11,13 +11,11 @@
   ],
   "entryPoints": {
     "main": "service/Main.qml",
-    "content": "content/Widget.qml",
-    "panel": "content/Panel.qml"
+    "content": "content/Widget.qml"
   },
-  "panel": {
-    "width": 320
-  },
-  "files": [],
+  "files": [
+    "assets/preview-widget.png"
+  ],
   "capabilities": {
     "densities": [
       "glyph",
@@ -26,20 +24,18 @@
   },
   "defaults": {
     "host": "topbarGlyph",
-    "label": "Keyboard EN / FA"
+    "label": "Keyboard EN / FA",
+    "bar": {
+      "section": "right"
+    }
   },
   "dependencies": {
-    "commands": []
+    "commands": [
+      "ryoku",
+      "ryoku-shell"
+    ]
   },
   "metadata": {
-    "settings": [
-      {
-        "key": "showCount",
-        "type": "toggle",
-        "label": "Show the tick count",
-        "group": "Keyboard EN / FA",
-        "default": true
-      }
-    ]
+    "settings": []
   }
 }

@@ -1,56 +1,80 @@
-# Keyboard EN / FA
+# Keyboard EN / FA for Ryoku
 
-A Ryoku shell plugin (`click-layout`) scaffolded for the `topbarGlyph` host. The working
-demo is a counter that ticks once a second; edit it into your own plugin.
+A clickable keyboard layout widget for **Ryoku QS Bar**, tested on Hyprland.
 
-## What it does
+![Keyboard layout widget](assets/preview-widget.png)
 
-- **Service** (`service/Main.qml`): the logic, no UI. Holds the live state the
-  view reads through `pluginApi.mainInstance`.
-- **Widget** (`content/Widget.qml`): the one view every host mounts.
-- **Panel** (`content/Panel.qml`): present only in a `--bar` scaffold; the bar
-  opens it beneath the glyph.
+- **Left click** switches to the next configured keyboard layout.
+- **Right click** opens **Ryoku Hub → Input**.
+- Displays **EN** for English and **FA** for Persian, and updates when you
+  switch layouts using a keyboard shortcut.
+- Icon and text follow the active theme's **accent / primary** color.
+- Receives live keyboard state from Ryoku; no polling or extra background daemon.
 
-Ryoku ships four hosts: `topbarGlyph`, `desktopWidget`, `framePopout`, and
-`sidebarCard`. A sidebar card still uses `content/Widget.qml` plus
-`service/Main.qml`; it does not have a separate sidebar entry point. Its root
-`Item` exposes `s`, `open`, `reveal`, `tabActive`, `pluginApi`, and
-`requestClose()`. Ryoku owns its `width`, and the item reports only its
-`implicitHeight`.
+## Requirements
 
-## What it reads and writes
+Ryoku with QS Bar, Quickshell, `Ryoku.PluginKit`, and the `ryoku` and
+`ryoku-shell` commands. The active window-manager provider must support
+`keyboardLayoutSwitch`. Tested with Ryoku 1.1.0 and Hyprland 0.57.2.
 
-The demo reads nothing off the machine and writes nothing. When you add real
-behaviour, keep to the rules in `AGENTS.md`: read settings through
-`pluginApi.pluginSettings` behind a default, write them only through
-`pluginApi.saveSetting(key, value)`, and write files only under
-`pluginApi.stateDir`. Every external command belongs in `bin/` or in
-`dependencies.commands`; every host you contact belongs in
-`capabilities.network`; a privileged action runs only through `pkexec` listed in
-`capabilities.privileged`.
+Configure your keyboard layouts first in **Ryoku Hub → Input**. This widget
+cycles your existing layouts; it does not change your keyboard configuration.
+For English / Persian, use the `us` and `ir` layouts.
 
-## Settings
+## Install
 
-| key       | type   | default | description         |
-| --------- | ------ | ------- | ------------------- |
-| showCount | toggle | true    | Show the tick count |
-
-## Preview
-
-Capture a real screenshot of the widget and save it as
-`assets/preview-widget.png`, then list it under `files` in `manifest.json`. The
-store shows it in the catalogue.
-
-## Build, check, install
-
+```bash
+ryoku plugin add https://github.com/AmirHosseinKarimi/ryoku-click-layout --bar --yes
 ```
+
+The widget appears on QS Bar and under **QS Bar Settings → Community** as
+**Keyboard EN / FA**. It is an independent community plugin.
+
+To replace the built-in layout indicator without showing it twice:
+
+```bash
+ryoku-shell bar move click-layout --section right --before layout
+ryoku-shell bar hide layout
+```
+
+## Uninstall
+
+```bash
+ryoku plugin remove click-layout
+ryoku-shell bar show layout
+```
+
+## Permissions and behavior
+
+The service reads keyboard state and the `keyboardLayoutSwitch` capability
+from the local Ryoku daemon's `subscribe wm` socket topic. On explicit clicks,
+it runs these commands with argument arrays:
+
+```text
+ryoku wm act keyboard.cycleLayout
+ryoku-shell hub open input
+```
+
+The plugin has no network access, privileged commands, or file writes. It
+does not call compositor-specific IPC. Left click deliberately switches the
+layout directly, rather than opening a plugin panel.
+
+## Development
+
+```bash
+git clone https://github.com/AmirHosseinKarimi/ryoku-click-layout.git click-layout
+cd click-layout
 ryoku plugin validate .
-ryoku plugin add . --yes
+ryoku plugin add . --bar --yes
 ```
 
-Enable and place it under **Ryoku Settings > Add-ons**. A bar plugin can instead
-use `ryoku plugin add . --bar --yes` to enable it on the current bar immediately.
+`service/Main.qml` owns keyboard state and actions; `content/Widget.qml` is the
+bar view. Plugin ID: `click-layout`. Version: **0.1.1**.
 
-## Author
+Validated with the Ryoku plugin validator (zero blocking findings or warnings).
+The widget's left-click behavior was tested against a live Hyprland session:
+**EN → FA → EN**. The preview is captured from the running QS Bar.
 
-Local customization <local@localhost>: this plugin is community-made (`official` is false).
+## License
+
+MIT © 2026 Amir Hossein Karimi.
